@@ -9,8 +9,38 @@ export default function Lobby() {
     const [pin, setPin] = useState('');
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState('');
+    const [showTroll, setShowTroll] = useState(false);
+    const [trollPos, setTrollPos] = useState<{ x: number | null, y: number | null }>({ x: null, y: null });
 
     const generatePin = () => Math.floor(1000 + Math.random() * 9000).toString();
+
+    const moveTrollButton = (e?: React.MouseEvent | React.TouchEvent) => {
+        if (e) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+
+        // Tamanhos do Botão + Margens de Segurança
+        const btnWidth = 140;
+        const btnHeight = 60;
+
+        // Área estrita utilizável do Ecrã Visível
+        const maxX = window.innerWidth - btnWidth;
+        const maxY = window.innerHeight - btnHeight;
+
+        setTrollPos({
+            x: Math.max(20, Math.floor(Math.random() * maxX)),
+            y: Math.max(20, Math.floor(Math.random() * maxY))
+        });
+    };
+
+    const handleInitialSubmit = () => {
+        if (!name.trim()) return setError('Indica o teu nome!');
+        if (mode === 'join' && (!pin.trim() || pin.length !== 4)) return setError('O PIN tem de ter 4 algarismos.');
+        setError('');
+        setShowTroll(true);
+        setTrollPos({ x: null, y: null });
+    };
 
     const handleCreateRoom = async () => {
         if (!name.trim()) return setError('Indica o teu nome!');
@@ -141,12 +171,56 @@ export default function Lobby() {
             <div className="slide-up" style={{ marginTop: 'auto', paddingBottom: '24px', animationDelay: '0.4s' }}>
                 <button
                     className="btn-primary"
-                    onClick={mode === 'create' ? handleCreateRoom : handleJoinRoom}
+                    onClick={handleInitialSubmit}
                     disabled={loading || !name.trim() || (mode === 'join' && pin.length !== 4)}
                 >
                     {loading ? 'A carregar...' : mode === 'create' ? 'Tudo Pronto' : 'Entrar na Sala'}
                 </button>
             </div>
+
+            {/* TROLL MODAL */}
+            {showTroll && (
+                <div className="fade-in" style={{
+                    position: 'fixed', top: 0, left: 0, right: 0, bottom: 0,
+                    backgroundColor: 'rgba(0,0,0,0.85)', backdropFilter: 'blur(8px)',
+                    zIndex: 9999, display: 'flex', alignItems: 'center', justifyContent: 'center',
+                    padding: '24px'
+                }}>
+                    <div className="card slide-up" style={{ textAlign: 'center', width: '100%', maxWidth: '400px', padding: '40px 24px' }}>
+                        <h2 style={{ fontSize: '2rem', marginBottom: '32px', color: 'var(--text-primary)' }}>O Gabriel é fofinho?</h2>
+
+                        <div style={{ display: 'flex', justifyContent: 'center', gap: '24px', alignItems: 'center', minHeight: '60px' }}>
+                            <button
+                                className="btn-primary"
+                                onClick={() => {
+                                    setShowTroll(false);
+                                    mode === 'create' ? handleCreateRoom() : handleJoinRoom();
+                                }}
+                                style={{ width: '120px', padding: '14px', zIndex: 10000 }}
+                            >
+                                Sim
+                            </button>
+
+                            <button
+                                className="btn-secondary"
+                                onTouchStart={(e) => { e.preventDefault(); moveTrollButton(); }}
+                                onClick={moveTrollButton}
+                                style={{
+                                    width: '120px',
+                                    padding: '14px',
+                                    position: trollPos.x !== null ? 'fixed' : 'relative',
+                                    left: trollPos.x !== null ? trollPos.x : 'auto',
+                                    top: trollPos.y !== null ? trollPos.y : 'auto',
+                                    transition: 'all 0.1s ease-out',
+                                    zIndex: 10001
+                                }}
+                            >
+                                Não
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            )}
         </div>
     );
 }
