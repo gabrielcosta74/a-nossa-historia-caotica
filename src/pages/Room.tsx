@@ -221,7 +221,7 @@ export default function RoomPage() {
                             </h1>
                         </div>
 
-                        <div className="slide-up" style={{ display: 'flex', justifyContent: 'center', gap: '24px', marginBottom: '40px', animationDelay: '0.1s' }}>
+                        <div className="slide-up scores-grid" style={{ animationDelay: '0.1s' }}>
                             <div className="card" style={{ flex: 1, textAlign: 'center', padding: '20px', background: parsedStory?.winner === room.p1_name ? 'rgba(244, 63, 94, 0.1)' : 'rgba(255,255,255,0.03)', border: parsedStory?.winner === room.p1_name ? '2px solid var(--accent-color)' : '' }}>
                                 <h3 style={{ fontSize: '1.2rem', color: 'var(--text-secondary)' }}>{room.p1_name}</h3>
                                 <p style={{ fontSize: '2.5rem', fontWeight: 800, color: '#fff', marginTop: '8px' }}>{parsedStory?.p1_score || 0}%</p>
@@ -243,7 +243,7 @@ export default function RoomPage() {
                             GALERIA DOS HORRORES (AS PROVAS)
                         </p>
 
-                        <div className="slide-up" style={{ display: 'flex', flexDirection: 'column', gap: '32px', marginBottom: '40px', animationDelay: '0.4s' }}>
+                        <div className="slide-up gallery-grid" style={{ animationDelay: '0.4s' }}>
                             {[
                                 { author: room.p1_name, target: room.p1_target, guesser: room.p2_name, guess: room.p1_guess, img: room.p1_drawing_base64 },
                                 { author: room.p2_name, target: room.p2_target, guesser: room.p1_name, guess: room.p2_guess, img: room.p2_drawing_base64 },

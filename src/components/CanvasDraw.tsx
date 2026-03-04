@@ -127,7 +127,7 @@ export function CanvasDraw({ onSubmit, targetDraw }: CanvasDrawProps) {
                     onTouchStart={startDrawing}
                     onTouchEnd={stopDrawing}
                     onTouchMove={draw}
-                    style={{ display: 'block', cursor: 'crosshair' }}
+                    style={{ display: 'block', margin: '0 auto', cursor: 'crosshair' }}
                 />
             </div>
 
